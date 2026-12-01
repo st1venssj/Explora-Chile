@@ -16,7 +16,10 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from turismo import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path("", views.lista_experiencias, name="catalogo"),
+    path("experiencia/<int:pk>/", views.detalle_experiencia, name="detalle"),
 ]
