@@ -1,0 +1,56 @@
+{% extends "turismo/base.html" %}
+
+{% block title %}{{ experiencia.nombre }} | Explora Chile{% endblock %}
+
+{% block content %}
+<a href="{% url 'catalogo' %}" class="btn btn-link px-0 mb-3">&larr; Volver al catálogo</a>
+
+<div class="card shadow-sm">
+    <div class="row g-0">
+        {% if experiencia.imagen %}
+            <div class="col-md-5">
+                <img src="{{ experiencia.imagen.url }}" class="img-fluid rounded-start h-100" alt="{{ experiencia.nombre }}" style="object-fit: cover;">
+            </div>
+        {% endif %}
+        <div class="col-md-7">
+            <div class="card-body">
+                <div class="mb-2">
+                    {% for cat in experiencia.categorias.all %}
+                        <span class="badge bg-secondary">{{ cat.nombre }}</span>
+                    {% endfor %}
+                </div>
+                <h2 class="card-title">{{ experiencia.nombre }}</h2>
+                <p class="text-muted">{{ experiencia.ubicacion }} | Fecha: {{ experiencia.fecha }} | Duración: {{ experiencia.duracion }}</p>
+                <p class="card-text">{{ experiencia.descripcion }}</p>
+
+                <ul class="list-group list-group-flush mb-3">
+                    <li class="list-group-item"><strong>Precio por persona:</strong> ${{ experiencia.precio }} CLP</li>
+                    <li class="list-group-item"><strong>Capacidad máxima:</strong> {{ experiencia.capacidad_maxima }} personas</li>
+                    <li class="list-group-item"><strong>Cupos disponibles:</strong> {{ experiencia.cupos_disponibles }}</li>
+                </ul>
+
+                {% if clima %}
+                    <div class="alert alert-info">
+                        <strong>Pronóstico del tiempo para el {{ experiencia.fecha }}:</strong><br>
+                        Condición: {{ clima.condicion }} &mdash; Mínima: <strong>{{ clima.temp_min }}°C</strong> / Máxima: <strong>{{ clima.temp_max }}°C</strong>
+                    </div>
+                {% endif %}
+
+                <!-- Espacio para el formulario de reserva del Integrante A -->
+                {% if experiencia.cupos_disponibles > 0 %}
+                    {% if user.is_authenticated %}
+                        <div class="border rounded p-3 bg-light">
+                            <h5>Reservar esta experiencia</h5>
+                            <p class="text-muted small mb-0">Formulario de reserva disponible aquí.</p>
+                        </div>
+                    {% else %}
+                        <a href="/admin/login/?next={{ request.path }}" class="btn btn-success">Inicia sesión para reservar</a>
+                    {% endif %}
+                {% else %}
+                    <button class="btn btn-secondary" disabled>Sin cupos disponibles</button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
