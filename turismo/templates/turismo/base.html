@@ -15,6 +15,9 @@
                 <a class="nav-link" href="{% url 'catalogo' %}">Experiencias</a>
                 {% if user.is_authenticated %}
                     <a class="nav-link" href="{% url 'mis_reservas' %}">Mis Reservas</a>
+                    {% if user.is_staff %}
+                        <a class="nav-link text-warning fw-semibold" href="/admin/">Panel Admin</a>
+                    {% endif %}
                     <span class="nav-link text-white">Hola, {{ user.username }}</span>
                     <a class="nav-link" href="{% url 'logout' %}">Cerrar sesión</a>
                 {% else %}
