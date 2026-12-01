@@ -25,7 +25,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path("", views.lista_experiencias, name="catalogo"),
     path("experiencia/<int:pk>/", views.detalle_experiencia, name="detalle"),
-
     # Rutas Integrante A (Reservas y Cuentas)
     path("experiencia/<int:pk>/reservar/", views.crear_reserva, name="crear_reserva"),
     path("mis-reservas/", views.mis_reservas, name="mis_reservas"),
@@ -33,6 +32,8 @@ urlpatterns = [
     path("registro/", views.registro_usuario, name="registro"),
     path("login/", auth_views.LoginView.as_view(template_name="turismo/login.html"), name="login"),
     path("logout/", views.cerrar_sesion, name="logout"),
+    path("api/experiencias/", views.api_lista_experiencias, name="api_lista_experiencias"),
+    path("api/experiencias/<int:pk>/", views.api_detalle_experiencia, name="api_detalle_experiencia"),
 ]
 
 if settings.DEBUG:
