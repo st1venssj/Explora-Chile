@@ -10,6 +10,8 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework import status
 from .serializers import ExperienciaSerializer
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
 
 
 # ==========================================
@@ -152,7 +154,20 @@ def cerrar_sesion(request):
 # INTEGRANTE B: API REST
 # ======================
 
+def solo_get_estricto(vista):
+    def wrapper(request, *args, **kwargs):
+        if request.method != "GET":
+            resp = JsonResponse(
+                {"detail": f'Method "{request.method}" not allowed.'},
+                status=405,
+            )
+            resp["Allow"] = "GET"
+            return resp
+        return vista(request, *args, **kwargs)
+    return wrapper
 
+@csrf_exempt
+@solo_get_estricto
 @api_view(["GET"])
 def api_lista_experiencias(request):
     queryset = Experiencia.objects.filter(publicada=True).prefetch_related("categorias")
@@ -168,19 +183,20 @@ def api_lista_experiencias(request):
             | Q(descripcion__icontains=q)
             | Q(ubicacion__icontains=q)
         )
-    if categoria_id:
-        queryset = queryset.filter(categorias__id=categoria_id)
+    if categoria_id.isdigit():
+        queryset = queryset.filter(categorias__id=int(categoria_id)) 
     if fecha_desde:
         queryset = queryset.filter(fecha__gte=fecha_desde)
     if precio_max:
-        queryset = queryset.filter(precio__lte=precio_max)
+        queryset = queryset.filter(precio__lte=precio_max)   
 
     serializer = ExperienciaSerializer(
         queryset.distinct(), many=True, context={"request": request}
     )
     return Response(serializer.data, status=status.HTTP_200_OK)
 
-
+@csrf_exempt
+@solo_get_estricto
 @api_view(["GET"])
 def api_detalle_experiencia(request, pk):
     try:
