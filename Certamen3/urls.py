@@ -15,15 +15,23 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
+from django.contrib.auth import views as auth_views
 from django.urls import path
 from turismo import views
-from django.conf import settings 
+from django.conf import settings
 from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path("", views.lista_experiencias, name="catalogo"),
     path("experiencia/<int:pk>/", views.detalle_experiencia, name="detalle"),
+    # Rutas Integrante A (Reservas y Cuentas)
+    path("experiencia/<int:pk>/reservar/", views.crear_reserva, name="crear_reserva"),
+    path("mis-reservas/", views.mis_reservas, name="mis_reservas"),
+    path("reserva/<int:pk>/cancelar/", views.cancelar_reserva, name="cancelar_reserva"),
+    path("registro/", views.registro_usuario, name="registro"),
+    path("login/", auth_views.LoginView.as_view(template_name="turismo/login.html"), name="login"),
+    path("logout/", views.cerrar_sesion, name="logout"),
     path("api/experiencias/", views.api_lista_experiencias, name="api_lista_experiencias"),
     path("api/experiencias/<int:pk>/", views.api_detalle_experiencia, name="api_detalle_experiencia"),
 ]
