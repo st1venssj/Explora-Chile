@@ -12,6 +12,7 @@ from rest_framework import status
 from .serializers import ExperienciaSerializer
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
+from django.utils import timezone
 
 
 # ==========================================
@@ -79,6 +80,7 @@ def detalle_experiencia(request, pk):
     contexto = {
         "experiencia": experiencia,
         "clima": clima,
+        "hoy": timezone.localdate(),
     }
     return render(request, "turismo/detalle.html", contexto)
 
@@ -90,6 +92,9 @@ def detalle_experiencia(request, pk):
 @login_required
 def crear_reserva(request, pk):
     experiencia = get_object_or_404(Experiencia, pk=pk, publicada=True)
+    if experiencia.fecha < timezone.localdate():
+        messages.error(request, "No es posible realizar reservas para una experiencia ya pasada.")
+        return redirect("detalle", pk=pk)
     if request.method == "POST":
         cantidad_str = request.POST.get("cantidad_participantes", "0")
         if not cantidad_str.isdigit() or int(cantidad_str) <= 0:

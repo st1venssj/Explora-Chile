@@ -37,7 +37,9 @@
                 {% endif %}
 
                 <!-- Espacio para el formulario de reserva del Integrante A -->
-                {% if experiencia.cupos_disponibles > 0 %}
+                {% if experiencia.fecha < hoy %}
+                <button class="btn btn-secondary" disabled>Experiencia finalizada</button>
+                {% elif experiencia.cupos_disponibles > 0 %}
                     {% if user.is_authenticated %}
                         <div class="border rounded p-3 bg-light">
                             <h5>Reservar esta experiencia</h5>
@@ -58,7 +60,7 @@
                     {% endif %}
                 {% else %}
                     <button class="btn btn-secondary" disabled>Sin cupos disponibles</button>
-                {% endif %}
+                {% endif %} 
             </div>
         </div>
     </div>
