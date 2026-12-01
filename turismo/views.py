@@ -2,6 +2,10 @@ from django.db.models import Q
 from django.shortcuts import get_object_or_404, render
 from .models import Categoria, Experiencia
 from .services import obtener_pronostico_14_dias
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+from rest_framework import status
+from .serializers import ExperienciaSerializer
 
 
 # ==========================================
@@ -76,3 +80,50 @@ def detalle_experiencia(request, pk):
 # ==========================================
 # INTEGRANTE A: Reservas y Perfil Cliente
 # ==========================================
+
+
+# INTEGRANTE B: API REST
+
+
+@api_view(["GET"])
+def api_lista_experiencias(request):
+    queryset = Experiencia.objects.filter(publicada=True).prefetch_related("categorias")
+
+    q = request.GET.get("q", "").strip()
+    categoria_id = request.GET.get("categoria", "").strip()
+    fecha_desde = request.GET.get("fecha_desde", "").strip()
+    precio_max = request.GET.get("precio_max", "").strip()
+
+    if q:
+        queryset = queryset.filter(
+            Q(nombre__icontains=q)
+            | Q(descripcion__icontains=q)
+            | Q(ubicacion__icontains=q)
+        )
+    if categoria_id:
+        queryset = queryset.filter(categorias__id=categoria_id)
+    if fecha_desde:
+        queryset = queryset.filter(fecha__gte=fecha_desde)
+    if precio_max:
+        queryset = queryset.filter(precio__lte=precio_max)
+
+    serializer = ExperienciaSerializer(
+        queryset.distinct(), many=True, context={"request": request}
+    )
+    return Response(serializer.data, status=status.HTTP_200_OK)
+
+
+@api_view(["GET"])
+def api_detalle_experiencia(request, pk):
+    try:
+        experiencia = Experiencia.objects.prefetch_related("categorias").get(
+            pk=pk, publicada=True
+        )
+    except Experiencia.DoesNotExist:
+        return Response(
+            {"detail": "Experiencia no encontrada o no publicada."},
+            status=status.HTTP_404_NOT_FOUND,
+        )
+
+    serializer = ExperienciaSerializer(experiencia, context={"request": request})
+    return Response(serializer.data, status=status.HTTP_200_OK)

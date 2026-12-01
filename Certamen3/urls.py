@@ -24,6 +24,8 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path("", views.lista_experiencias, name="catalogo"),
     path("experiencia/<int:pk>/", views.detalle_experiencia, name="detalle"),
+    path("api/experiencias/", views.api_lista_experiencias, name="api_lista_experiencias"),
+    path("api/experiencias/<int:pk>/", views.api_detalle_experiencia, name="api_detalle_experiencia"),
 ]
 
 if settings.DEBUG:
