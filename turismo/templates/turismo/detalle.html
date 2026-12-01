@@ -41,10 +41,20 @@
                     {% if user.is_authenticated %}
                         <div class="border rounded p-3 bg-light">
                             <h5>Reservar esta experiencia</h5>
-                            <p class="text-muted small mb-0">Formulario de reserva disponible aquí.</p>
+                            <form method="post" action="{% url 'crear_reserva' experiencia.pk %}" class="row g-2 align-items-end">
+                                {% csrf_token %}
+                                <div class="col-auto">
+                                    <label for="cantidad_participantes" class="form-label mb-1">Cantidad de personas:</label>
+                                    <input type="number" id="cantidad_participantes" name="cantidad_participantes"
+                                        class="form-control" min="1" max="{{ experiencia.cupos_disponibles }}" value="1" required>
+                                </div>
+                                <div class="col-auto">
+                                    <button type="submit" class="btn btn-success">Confirmar reserva</button>
+                                </div>
+                            </form>
                         </div>
                     {% else %}
-                        <a href="/admin/login/?next={{ request.path }}" class="btn btn-success">Inicia sesión para reservar</a>
+                        <a href="{% url 'login' %}?next={{ request.path }}" class="btn btn-success">Inicia sesión para reservar</a>
                     {% endif %}
                 {% else %}
                     <button class="btn btn-secondary" disabled>Sin cupos disponibles</button>

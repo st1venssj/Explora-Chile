@@ -1,3 +1,5 @@
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -13,9 +15,12 @@
             <div class="navbar-nav ms-auto">
                 <a class="nav-link" href="{% url 'catalogo' %}">Experiencias</a>
                 {% if user.is_authenticated %}
+                    <a class="nav-link" href="{% url 'mis_reservas' %}">Mis Reservas</a>
                     <span class="nav-link text-white">Hola, {{ user.username }}</span>
+                    <a class="nav-link" href="{% url 'logout' %}">Cerrar sesión</a>
                 {% else %}
-                    <a class="nav-link" href="/admin/login/?next=/admin">Iniciar sesión</a>
+                    <a class="nav-link" href="{% url 'login' %}">Iniciar sesión</a>
+                    <a class="nav-link" href="{% url 'registro' %}">Registrarse</a>
                 {% endif %}
             </div>
         </div>

@@ -1,0 +1,63 @@
+{% extends "turismo/base.html" %}
+
+{% block title %}Mis Reservas | Explora Chile{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Mis Reservas</h1>
+
+{% if reservas %}
+    <div class="table-responsive card shadow-sm">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-success">
+                <tr>
+                    <th>Experiencia</th>
+                    <th>Fecha del Tour</th>
+                    <th>Participantes</th>
+                    <th>Costo Total</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in reservas %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'detalle' r.experiencia.pk %}" class="fw-bold text-decoration-none">
+                                {{ r.experiencia.nombre }}
+                            </a><br>
+                            <small class="text-muted">{{ r.experiencia.ubicacion }}</small>
+                        </td>
+                        <td>{{ r.experiencia.fecha }}</td>
+                        <td>{{ r.cantidad_participantes }} persona(s)</td>
+                        <td>${{ r.costo_total }} CLP</td>
+                        <td>
+                            {% if r.estado == 'ACTIVA' %}
+                                <span class="badge bg-success">Activa</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Cancelada</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if r.estado == 'ACTIVA' %}
+                                <form method="post" action="{% url 'cancelar_reserva' r.pk %}" class="d-inline">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-outline-danger"
+                                            onclick="return confirm('¿Seguro que deseas cancelar esta reserva?');">
+                                        Cancelar
+                                    </button>
+                                </form>
+                            {% else %}
+                                <span class="text-muted small">Sin acciones</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        Aún no tienes reservas realizadas. <a href="{% url 'catalogo' %}" class="alert-link">Explora nuestras experiencias</a>.
+    </div>
+{% endif %}
+{% endblock %}
