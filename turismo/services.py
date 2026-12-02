@@ -1,5 +1,6 @@
 from datetime import date
 import requests
+from django.utils import timezone
 
 # Diccionario de codigos WMO de Open-Meteo a descripciones en español
 CODIGOS_CLIMA = {
@@ -31,7 +32,7 @@ def obtener_pronostico_14_dias(latitud, longitud, fecha_experiencia):
     está dentro de los próximos 14 días.
     Retorna un diccionario con temp_min, temp_max y condicion, o None.
     """
-    hoy = date.today()
+    hoy = timezone.localdate()
     dias_diferencia = (fecha_experiencia - hoy).days
 
     # Solo mostrar pronostico para experiencias dentro de los proximos 14 días

@@ -192,7 +192,7 @@ def api_lista_experiencias(request):
         queryset = queryset.filter(categorias__id=int(categoria_id)) 
     if fecha_desde:
         queryset = queryset.filter(fecha__gte=fecha_desde)
-    if precio_max:
+    if precio_max.isdigit():
         queryset = queryset.filter(precio__lte=precio_max)   
 
     serializer = ExperienciaSerializer(
