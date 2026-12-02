@@ -26,34 +26,50 @@ Aplicación web desarrollada en **Django** y **Django REST Framework** para la g
 
 1. **Clonar el repositorio:**
    ```bash
-   git clone <URL_DEL_REPOSITORIO>
-   cd Certamen3
+   git clone [https://github.com/st1venssj/Explora-Chile.git](https://github.com/st1venssj/Explora-Chile.git)
+   cd Explora-Chile
+   ```
 
-Instalar dependencias:
+2. **Instalar dependencias:**
+   ```bash
+   py -m pip install -r requirements.txt
+   ```
 
-Bash
-py -m pip install -r requirements.txt
-Aplicar migraciones de la base de datos:
+3. **Aplicar migraciones de la base de datos:**
+   ```bash
+   py manage.py migrate
+   ```
 
-Bash
-py manage.py migrate
-Crear un superusuario para acceder al panel administrativo:
+4. **Crear un superusuario para acceder al panel administrativo:**
+   ```bash
+   py manage.py createsuperuser
+   ```
 
-Bash
-py manage.py createsuperuser
-Iniciar el servidor de desarrollo:
+5. **Iniciar el servidor de desarrollo:**
+   ```bash
+   py manage.py runserver
+   ```
 
-Bash
-py manage.py runserver
-Abrir en el navegador:
+6. **Abrir en el navegador:**
+   - **Catálogo público:** `http://127.0.0.1:8000/`
+   - **Panel de administración:** `http://127.0.0.1:8000/admin/`
 
-Catálogo público: http://127.0.0.1:8000/
+---
 
-Panel de administración: http://127.0.0.1:8000/admin/
+## Rutas principales del sistema
 
-Rutas principales del sistemaRutaDescripción/Catálogo de experiencias turísticas con buscador y filtros/experiencia/<id>/Detalle de la experiencia, pronóstico del clima y formulario de reserva/mis-reservas/Historial de reservas del cliente autenticado y opción de cancelación/registro/Creación de cuenta para nuevos clientes/login/Inicio de sesión/admin/Panel administrativo de Django
+| Ruta | Descripción |
+| :--- | :--- |
+| `/` | Catálogo de experiencias turísticas con buscador y filtros |
+| `/experiencia/<id>/` | Detalle de la experiencia, pronóstico del clima y formulario de reserva |
+| `/mis-reservas/` | Historial de reservas del cliente autenticado y opción de cancelación |
+| `/registro/` | Creación de cuenta para nuevos clientes |
+| `/login/` | Inicio de sesión |
+| `/admin/` | Panel administrativo de Django |
 
-Integrantes
-Steven Zurita — Modelos, panel administrativo, autenticación de clientes y módulo de reservas.
+---
 
-Dante — Catálogo, filtros, integración con API de clima y endpoints de API REST.
+## Integrantes
+
+- **Steven Zurita** — Modelos, panel administrativo, autenticación de clientes y módulo de reservas.
+- **Dante** — Catálogo, filtros, integración con API de clima y endpoints de API REST.
