@@ -3,13 +3,17 @@
 {% block title %}Crear Cuenta | Explora Chile{% endblock %}
 
 {% block content %}
+<!-- Hereda la estructura de base.html y renderiza el formulario de registro de nuevos clientes -->
 <div class="row justify-content-center">
     <div class="col-md-6">
         <div class="card shadow-sm">
             <div class="card-body p-4">
                 <h3 class="mb-3">Registro de Cliente</h3>
+                <!-- Formulario POST vinculado a la vista registro_usuario (UserCreationForm) -->
                 <form method="post">
+                    <!-- Token de seguridad contra falsificación de peticiones (CSRF) -->
                     {% csrf_token %}
+                    <!-- Renderiza campos de nombre de usuario y confirmación de contraseña con sus validaciones -->
                     {{ form.as_p }}
                     <button type="submit" class="btn btn-success w-100 mt-2">Crear cuenta</button>
                 </form>

@@ -10,40 +10,41 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+"""
+Configuración general del proyecto Django 'Certamen3' (Plataforma Explora Chile).
+"""
+
+import os
 from pathlib import Path
 
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
+# Ruta raíz del proyecto en el sistema de archivos (usada para ubicar db.sqlite3 y la carpeta media/)
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
-
-# SECURITY WARNING: keep the secret key used in production secret!
+# Clave secreta de seguridad de Django (solo para entorno local de desarrollo)
 SECRET_KEY = 'django-insecure-cb251(%79$(7s7bpbo4+#r&*xry^a#q_mii6_1vrf@$j##hg*b'
 
-# SECURITY WARNING: don't run with debug turned on in production!
+# Modo depuración activado para mostrar errores detallados y servir archivos media en desarrollo
 DEBUG = True
 
 ALLOWED_HOSTS = []
 
 
-# Application definition
-
+# Aplicaciones registradas en el proyecto
 INSTALLED_APPS = [
-    #LIBRERIAS DJANGO
+    # Aplicaciones nativas de Django (administración, autenticación, sesiones y archivos estáticos)
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    #LIBRERIAS EXTERNAS 
+    # Librería externa para construir y serializar los endpoints de la API REST
     'rest_framework',
-    #MI APP
+    # Aplicación principal del proyecto donde viven los modelos, vistas y plantillas
     'turismo',
 ]
 
+# Capas intermedias de seguridad, sesiones, protección CSRF y autenticación de usuarios
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -54,8 +55,10 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+# Archivo principal que centraliza todas las rutas URL del proyecto
 ROOT_URLCONF = 'Certamen3.urls'
 
+# Motor de plantillas HTML con búsqueda automática dentro de cada app ('APP_DIRS': True)
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
@@ -64,7 +67,9 @@ TEMPLATES = [
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.request',
+                # Inyecta la variable 'user' en todas las plantillas HTML (usada en base.html)
                 'django.contrib.auth.context_processors.auth',
+                # Permite mostrar alertas flash (messages.success / messages.error) en las vistas
                 'django.contrib.messages.context_processors.messages',
             ],
         },
@@ -74,9 +79,7 @@ TEMPLATES = [
 WSGI_APPLICATION = 'Certamen3.wsgi.application'
 
 
-# Database
-# https://docs.djangoproject.com/en/6.1/ref/settings/#databases
-
+# Base de datos relacional SQLite almacenada localmente en la raíz del proyecto
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
@@ -85,9 +88,7 @@ DATABASES = {
 }
 
 
-# Password validation
-# https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
-
+# Validadores de seguridad para las contraseñas al registrar nuevos clientes
 AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
@@ -104,35 +105,25 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
-# Internationalization
-# https://docs.djangoproject.com/en/6.1/topics/i18n/
-
+# Configuración de idioma y zona horaria oficial de Chile (clave para calcular la ventana de 14 días del clima)
 LANGUAGE_CODE = 'en-cl'
-
 TIME_ZONE = 'America/Santiago'
-
 USE_I18N = True
-
 USE_TZ = True
 
 
-# Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/6.1/howto/static-files/
-
+# Archivos estáticos (CSS/JS) y configuración de archivos multimedia subidos por el administrador (fotos de tours)
 STATIC_URL = 'static/'
-import os
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
-# Email
-# https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
-
+# Backend de correo en consola para desarrollo
 MAILERS = {
     'default': {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
 
+# Rutas de redirección para el sistema de autenticación (@login_required y LoginView)
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'catalogo'
-

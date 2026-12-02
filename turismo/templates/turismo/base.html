@@ -1,26 +1,33 @@
 {% load static %}
 <!DOCTYPE html>
+<!-- Plantilla base de toda la aplicación: define la estructura HTML, Bootstrap local, barra de navegación y mensajes flash -->
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Bloque sobrescribible para personalizar el título de la pestaña en cada página hija -->
     <title>{% block title %}Explora Chile{% endblock %}</title>
+    <!-- Carga de estilos Bootstrap 5 desde la carpeta static/ local -->
     <link rel="stylesheet" href="{% static 'turismo/css/bootstrap.min.css' %}">
 </head>
 <body class="bg-light">
+    <!-- Barra de navegación superior dinámica según el estado de sesión y permisos del usuario -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-success mb-4">
         <div class="container">
             <a class="navbar-brand fw-bold" href="{% url 'catalogo' %}">Explora Chile</a>
             <div class="navbar-nav ms-auto">
                 <a class="nav-link" href="{% url 'catalogo' %}">Experiencias</a>
                 {% if user.is_authenticated %}
+                    <!-- Opciones visibles solo para usuarios con sesión iniciada -->
                     <a class="nav-link" href="{% url 'mis_reservas' %}">Mis Reservas</a>
                     {% if user.is_staff %}
+                        <!-- Acceso directo al panel de Django Admin exclusivo para cuentas staff/superusuario -->
                         <a class="nav-link text-warning fw-semibold" href="/admin/">Panel Admin</a>
                     {% endif %}
                     <span class="nav-link text-white">Hola, {{ user.username }}</span>
                     <a class="nav-link" href="{% url 'logout' %}">Cerrar sesión</a>
                 {% else %}
+                    <!-- Opciones visibles para visitantes anónimos -->
                     <a class="nav-link" href="{% url 'login' %}">Iniciar sesión</a>
                     <a class="nav-link" href="{% url 'registro' %}">Registrarse</a>
                 {% endif %}
@@ -29,6 +36,7 @@
     </nav>
 
     <main class="container mb-5">
+        <!-- Renderiza alertas de confirmación o error enviadas desde las vistas mediante django.contrib.messages -->
         {% if messages %}
             {% for message in messages %}
                 <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
@@ -38,9 +46,11 @@
             {% endfor %}
         {% endif %}
 
+        <!-- Contenedor principal donde cada plantilla hija inyecta su propio contenido -->
         {% block content %}{% endblock %}
     </main>
 
+    <!-- Scripts JS de Bootstrap para componentes interactivos como el cierre de alertas -->
     <script src="{% static 'turismo/js/bootstrap.bundle.min.js' %}"></script>
 </body>
 </html>
