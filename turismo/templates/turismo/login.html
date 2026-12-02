@@ -3,13 +3,17 @@
 {% block title %}Iniciar Sesión | Explora Chile{% endblock %}
 
 {% block content %}
+<!-- Hereda la estructura de base.html y muestra el formulario de autenticación -->
 <div class="row justify-content-center">
     <div class="col-md-5">
         <div class="card shadow-sm">
             <div class="card-body p-4">
                 <h3 class="mb-3">Iniciar Sesión</h3>
+                <!-- Formulario POST procesado por la vista nativa LoginView de Django -->
                 <form method="post">
+                    <!-- Token de seguridad obligatorio contra ataques CSRF -->
                     {% csrf_token %}
+                    <!-- Renderiza automáticamente los campos usuario y contraseña del AuthenticationForm -->
                     {{ form.as_p }}
                     <button type="submit" class="btn btn-success w-100 mt-2">Entrar</button>
                 </form>

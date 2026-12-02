@@ -3,8 +3,10 @@
 {% block title %}Mis Reservas | Explora Chile{% endblock %}
 
 {% block content %}
+<!-- Vista del historial personal de reservas del cliente autenticado -->
 <h1 class="mb-4">Mis Reservas</h1>
 
+<!-- Verifica si el usuario autenticado tiene reservas registradas en su historial -->
 {% if reservas %}
     <div class="table-responsive card shadow-sm">
         <table class="table table-hover align-middle mb-0">
@@ -19,6 +21,7 @@
                 </tr>
             </thead>
             <tbody>
+                <!-- Recorre cada reserva del cliente entregada desde la vista mis_reservas -->
                 {% for r in reservas %}
                     <tr>
                         <td>
@@ -29,8 +32,10 @@
                         </td>
                         <td>{{ r.experiencia.fecha }}</td>
                         <td>{{ r.cantidad_participantes }} persona(s)</td>
+                        <!-- Llama al método costo_total() del modelo Reserva -->
                         <td>${{ r.costo_total }} CLP</td>
                         <td>
+                            <!-- Muestra etiqueta visual según si la reserva sigue activa o fue cancelada -->
                             {% if r.estado == 'ACTIVA' %}
                                 <span class="badge bg-success">Activa</span>
                             {% else %}
@@ -38,6 +43,7 @@
                             {% endif %}
                         </td>
                         <td>
+                            <!-- Permite cancelar solo reservas activas mediante petición POST segura -->
                             {% if r.estado == 'ACTIVA' %}
                                 <form method="post" action="{% url 'cancelar_reserva' r.pk %}" class="d-inline">
                                     {% csrf_token %}
@@ -56,6 +62,7 @@
         </table>
     </div>
 {% else %}
+    <!-- Mensaje informativo cuando el cliente aún no ha realizado ninguna reserva -->
     <div class="alert alert-info">
         Aún no tienes reservas realizadas. <a href="{% url 'catalogo' %}" class="alert-link">Explora nuestras experiencias</a>.
     </div>
