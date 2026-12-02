@@ -1,68 +1,68 @@
-{% extends "turismo/base.html" %}
+{% extends "turismo/base.html" %} 
 
-{% block title %}{{ experiencia.nombre }} | Explora Chile{% endblock %}
+{% block title %}{{ experiencia.nombre }} | Explora Chile{% endblock %} <!-- Título dinámico de la pestaña con el nombre de la experiencia -->
 
-{% block content %}
-<a href="{% url 'catalogo' %}" class="btn btn-link px-0 mb-3">&larr; Volver al catálogo</a>
+{% block content %} 
+<a href="{% url 'catalogo' %}" class="btn btn-link px-0 mb-3">&larr; Volver al catálogo</a> <!-- Enlace para regresar al listado de experiencias -->
 
-<div class="card shadow-sm">
-    <div class="row g-0">
-        {% if experiencia.imagen %}
-            <div class="col-md-5">
-                <img src="{{ experiencia.imagen.url }}" class="img-fluid rounded-start h-100" alt="{{ experiencia.nombre }}" style="object-fit: cover;">
+<div class="card shadow-sm"> <!-- Tarjeta contenedora del detalle de la experiencia -->
+    <div class="row g-0"> <!-- Fila horizontal sin canalón entre columnas -->
+        {% if experiencia.imagen %} <!-- Comprueba si la experiencia tiene una imagen asociada -->
+            <div class="col-md-5"> <!-- Columna izquierda para la imagen en pantallas medianas y grandes -->
+                <img src="{{ experiencia.imagen.url }}" class="img-fluid rounded-start h-100" alt="{{ experiencia.nombre }}" style="object-fit: cover;"> <!-- Imagen responsiva ajustada al alto disponible sin deformarse -->
             </div>
-        {% endif %}
-        <div class="col-md-7">
-            <div class="card-body">
-                <div class="mb-2">
-                    {% for cat in experiencia.categorias.all %}
-                        <span class="badge bg-secondary">{{ cat.nombre }}</span>
-                    {% endfor %}
+        {% endif %} <!-- Fin de la validación de imagen -->
+        <div class="col-md-7"> <!-- Columna derecha con la información y acciones de la experiencia -->
+            <div class="card-body"> <!-- Cuerpo principal de la tarjeta -->
+                <div class="mb-2"> <!-- Contenedor de categorías asociadas -->
+                    {% for cat in experiencia.categorias.all %} <!-- Recorre las categorías de la experiencia -->
+                        <span class="badge bg-secondary">{{ cat.nombre }}</span> <!-- Etiqueta visual con el nombre de cada categoría -->
+                    {% endfor %} <!-- Fin del bucle de categorías -->
                 </div>
-                <h2 class="card-title">{{ experiencia.nombre }}</h2>
-                <p class="text-muted">{{ experiencia.ubicacion }} | Fecha: {{ experiencia.fecha }} | Duración: {{ experiencia.duracion }}</p>
-                <p class="card-text">{{ experiencia.descripcion }}</p>
+                <h2 class="card-title">{{ experiencia.nombre }}</h2> <!-- Título principal de la experiencia -->
+                <p class="text-muted">{{ experiencia.ubicacion }} | Fecha: {{ experiencia.fecha }} | Duración: {{ experiencia.duracion }}</p> <!-- Ubicación, fecha programada y duración -->
+                <p class="card-text">{{ experiencia.descripcion }}</p> <!-- Descripción detallada de la actividad -->
 
-                <ul class="list-group list-group-flush mb-3">
-                    <li class="list-group-item"><strong>Precio por persona:</strong> ${{ experiencia.precio }} CLP</li>
-                    <li class="list-group-item"><strong>Capacidad máxima:</strong> {{ experiencia.capacidad_maxima }} personas</li>
-                    <li class="list-group-item"><strong>Cupos disponibles:</strong> {{ experiencia.cupos_disponibles }}</li>
+                <ul class="list-group list-group-flush mb-3"> <!-- Lista con los datos clave de precio y capacidad -->
+                    <li class="list-group-item"><strong>Precio por persona:</strong> ${{ experiencia.precio }} CLP</li> <!-- Valor unitario en pesos chilenos -->
+                    <li class="list-group-item"><strong>Capacidad máxima:</strong> {{ experiencia.capacidad_maxima }} personas</li> <!-- Cupo total de la experiencia -->
+                    <li class="list-group-item"><strong>Cupos disponibles:</strong> {{ experiencia.cupos_disponibles }}</li> <!-- Cupos restantes descontando reservas activas -->
                 </ul>
 
-                {% if clima %}
-                    <div class="alert alert-info">
-                        <strong>Pronóstico del tiempo para el {{ experiencia.fecha }}:</strong><br>
-                        Condición: {{ clima.condicion }} &mdash; Mínima: <strong>{{ clima.temp_min }}°C</strong> / Máxima: <strong>{{ clima.temp_max }}°C</strong>
+                {% if clima %} <!-- Muestra el bloque meteorológico solo si la experiencia está dentro de los próximos 14 días -->
+                    <div class="alert alert-info"> <!-- Recuadro informativo con el pronóstico -->
+                        <strong>Pronóstico del tiempo para el {{ experiencia.fecha }}:</strong><br> <!-- Encabezado indicando la fecha del pronóstico -->
+                        Condición: {{ clima.condicion }} &mdash; Mínima: <strong>{{ clima.temp_min }}</strong>°C / Máxima: <strong>{{ clima.temp_max }}</strong>°C <!-- Condición climática y temperaturas mínima y máxima -->
                     </div>
-                {% endif %}
+                {% endif %} <!-- Fin del bloque de pronóstico -->
 
-                <!-- Espacio para el formulario de reserva del Integrante A -->
-                {% if experiencia.fecha < hoy %}
-                <button class="btn btn-secondary" disabled>Experiencia finalizada</button>
-                {% elif experiencia.cupos_disponibles > 0 %}
-                    {% if user.is_authenticated %}
-                        <div class="border rounded p-3 bg-light">
-                            <h5>Reservar esta experiencia</h5>
-                            <form method="post" action="{% url 'crear_reserva' experiencia.pk %}" class="row g-2 align-items-end">
-                                {% csrf_token %}
-                                <div class="col-auto">
-                                    <label for="cantidad_participantes" class="form-label mb-1">Cantidad de personas:</label>
+                <!-- Espacio para el formulario de reserva del Integrante A --> <!-- Sección de reserva según fecha, cupos y sesión del usuario -->
+                {% if experiencia.fecha < hoy %} <!-- Si la fecha de la experiencia ya pasó respecto a hoy -->
+                    <button class="btn btn-secondary" disabled>Experiencia finalizada</button> <!-- Botón deshabilitado indicando que ya finalizó -->
+                {% elif experiencia.cupos_disponibles > 0 %} <!-- Si la experiencia es vigente y aún tiene cupos disponibles -->
+                    {% if user.is_authenticated %} <!-- Si el usuario ha iniciado sesión -->
+                        <div class="border rounded p-3 bg-light"> <!-- Contenedor del formulario de reserva -->
+                            <h5>Reservar esta experiencia</h5> <!-- Subtítulo del formulario -->
+                            <form method="post" action="{% url 'crear_reserva' experiencia.pk %}" class="row g-2 align-items-end"> <!-- Envía por POST a la vista que registra la reserva -->
+                                {% csrf_token %} <!-- Token CSRF obligatorio de seguridad en formularios POST de Django -->
+                                <div class="col-auto"> <!-- Columna para ingresar cantidad de cupos -->
+                                    <label for="cantidad_participantes" class="form-label mb-1">Cantidad de personas:</label> <!-- Etiqueta del campo numérico -->
                                     <input type="number" id="cantidad_participantes" name="cantidad_participantes"
-                                        class="form-control" min="1" max="{{ experiencia.cupos_disponibles }}" value="1" required>
+                                           class="form-control" min="1" max="{{ experiencia.cupos_disponibles }}" value="1" required> <!-- Limita entre 1 y los cupos disponibles actuales -->
                                 </div>
-                                <div class="col-auto">
-                                    <button type="submit" class="btn btn-success">Confirmar reserva</button>
+                                <div class="col-auto"> <!-- Columna para el botón de envío -->
+                                    <button type="submit" class="btn btn-success">Confirmar reserva</button> <!-- Botón que envía la solicitud de reserva -->
                                 </div>
                             </form>
                         </div>
-                    {% else %}
-                        <a href="{% url 'login' %}?next={{ request.path }}" class="btn btn-success">Inicia sesión para reservar</a>
-                    {% endif %}
-                {% else %}
-                    <button class="btn btn-secondary" disabled>Sin cupos disponibles</button>
-                {% endif %} 
+                    {% else %} <!-- Si el usuario no ha iniciado sesión -->
+                        <a href="{% url 'login' %}?next={{ request.path }}" class="btn btn-success">Inicia sesión para reservar</a> <!-- Redirige al login y luego vuelve a esta misma página con next -->
+                    {% endif %} <!-- Fin de comprobación de autenticación -->
+                {% else %} <!-- Si no quedan cupos disponibles -->
+                    <button class="btn btn-secondary" disabled>Sin cupos disponibles</button> <!-- Botón deshabilitado por falta de cupos -->
+                {% endif %} <!-- Fin de validación de fecha y cupos -->
             </div>
         </div>
     </div>
 </div>
-{% endblock %}
+{% endblock %} 

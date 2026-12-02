@@ -1,85 +1,85 @@
-{% extends "turismo/base.html" %}
+{% extends "turismo/base.html" %} 
 
-{% block title %}Catálogo de Experiencias | Explora Chile{% endblock %}
+{% block title %}Catálogo de Experiencias | Explora Chile{% endblock %} <!-- Define el título de la pestaña en el navegador -->
 
-{% block content %}
-<h1 class="mb-4">Experiencias Turísticas en Chile</h1>
+{% block content %} <!-- Inicia el bloque de contenido principal -->
+<h1 class="mb-4">Experiencias Turísticas en Chile</h1> <!-- Título principal del catálogo -->
 
-<!-- Buscador y Filtros -->
-<form method="get" class="card card-body mb-4 shadow-sm">
-    <div class="row g-3">
-        <div class="col-md-4">
-            <label class="form-label">Buscar</label>
-            <input type="text" name="q" value="{{ filtros.q }}" class="form-control" placeholder="Nombre, lugar o palabra clave...">
+<!-- Buscador y Filtros --> <!-- Sección del formulario de busqueda y filtros -->
+<form method="get" class="card card-body mb-4 shadow-sm"> <!-- Formulario GET para enviar parámetros de filtro en la URL -->
+    <div class="row g-3"> <!-- Fila de grilla Bootstrap con separación entre columnas -->
+        <div class="col-md-4"> <!-- Columna para el campo de búsqueda por texto -->
+            <label class="form-label">Buscar</label> <!-- Etiqueta del buscador -->
+            <input type="text" name="q" value="{{ filtros.q }}" class="form-control" placeholder="Nombre, lugar o palabra clave..."> <!-- Input de texto con el valor filtrado actual -->
         </div>
-        <div class="col-md-3">
-            <label class="form-label">Categoría</label>
-            <select name="categoria" class="form-select">
-                <option value="">Todas las categorías</option>
-                {% for cat in categorias %}
-                    <option value="{{ cat.id }}" {% if filtros.categoria == cat.id|stringformat:"s" %}selected{% endif %}>
-                        {{ cat.nombre }}
+        <div class="col-md-3"> <!-- Columna para el selector de categoría -->
+            <label class="form-label">Categoría</label> <!-- Etiqueta del filtro de categoría -->
+            <select name="categoria" class="form-select"> <!-- Desplegable de categorías -->
+                <option value="">Todas las categorías</option> <!-- Opción por defecto sin filtrar categoría -->
+                {% for cat in categorias %} <!-- Recorre todas las categorías disponibles -->
+                    <option value="{{ cat.id }}" {% if filtros.categoria == cat.id|stringformat:"s" %}selected{% endif %}> <!-- Mantiene seleccionada la categoría activa comparando como string -->
+                        {{ cat.nombre }} <!-- Muestra el nombre de la categoría -->
                     </option>
-                {% endfor %}
+                {% endfor %} <!-- Fin del bucle de categorías -->
             </select>
         </div>
-        <div class="col-md-2">
-            <label class="form-label">Desde</label>
-            <input type="date" name="fecha_desde" value="{{ filtros.fecha_desde }}" class="form-control">
+        <div class="col-md-2"> <!-- Columna para el filtro de fecha mínima -->
+            <label class="form-label">Desde</label> <!-- Etiqueta de fecha inicial -->
+            <input type="date" name="fecha_desde" value="{{ filtros.fecha_desde }}" class="form-control"> <!-- Selector de fecha conservando el filtro actual -->
         </div>
-        <div class="col-md-2">
-            <label class="form-label">Precio máx. ($)</label>
-            <input type="number" name="precio_max" value="{{ filtros.precio_max }}" class="form-control" min="0">
+        <div class="col-md-2"> <!-- Columna para el filtro de precio máximo -->
+            <label class="form-label">Precio máx. ($)</label> <!-- Etiqueta de precio máximo -->
+            <input type="number" name="precio_max" value="{{ filtros.precio_max }}" class="form-control" min="0"> <!-- Input numérico sin valores negativos -->
         </div>
-        <div class="col-md-1 d-flex align-items-end">
-            <button type="submit" class="btn btn-success w-100">Filtrar</button>
+        <div class="col-md-1 d-flex align-items-end"> <!-- Columna alineada abajo para el botón de enviar -->
+            <button type="submit" class="btn btn-success w-100">Filtrar</button> <!-- Botón que envía el formulario GET -->
         </div>
     </div>
 </form>
 
-<!-- Listado de Experiencias -->
-<div class="row row-cols-1 row-cols-md-3 g-4">
-    {% for exp in experiencias %}
-        <div class="col">
-            <div class="card h-100 shadow-sm">
-                {% if exp.imagen %}
-                    <img src="{{ exp.imagen.url }}" class="card-img-top" alt="{{ exp.nombre }}" style="height: 200px; object-fit: cover;">
-                {% endif %}
-                <div class="card-body d-flex flex-column">
-                    <div class="mb-2">
-                        {% for cat in exp.categorias.all %}
-                            <span class="badge bg-secondary">{{ cat.nombre }}</span>
-                        {% endfor %}
+<!-- Listado de Experiencias --> <!-- Sección de tarjetas con las experiencias resultantes -->
+<div class="row row-cols-1 row-cols-md-3 g-4"> <!-- Grilla responsiva de 3 columnas en escritorio -->
+    {% for exp in experiencias %} <!-- Recorre cada experiencia enviada desde la vista -->
+        <div class="col"> <!-- Columna de la tarjeta -->
+            <div class="card h-100 shadow-sm"> <!-- Tarjeta de altura uniforme con sombra suave -->
+                {% if exp.imagen %} <!-- Verifica si la experiencia tiene imagen cargada -->
+                    <img src="{{ exp.imagen.url }}" class="card-img-top" alt="{{ exp.nombre }}" style="height: 200px; object-fit: cover;"> <!-- Muestra la imagen recortada/ajustada a 200px de alto -->
+                {% endif %} <!-- Fin de comprobación de imagen -->
+                <div class="card-body d-flex flex-column"> <!-- Cuerpo de la tarjeta en columna flexible -->
+                    <div class="mb-2"> <!-- Contenedor de etiquetas/badges de categoría -->
+                        {% for cat in exp.categorias.all %} <!-- Recorre las categorías asociadas a la experiencia -->
+                            <span class="badge bg-secondary">{{ cat.nombre }}</span> <!-- Etiqueta visual con el nombre de cada categoría -->
+                        {% endfor %} <!-- Fin del bucle de categorías de la experiencia -->
                     </div>
-                    <h5 class="card-title">{{ exp.nombre }}</h5>
-                    <p class="text-muted mb-1"><strong>Ubicación:</strong> {{ exp.ubicacion }}</p>
-                    <p class="text-muted mb-1"><strong>Fecha:</strong> {{ exp.fecha }} ({{ exp.duracion }})</p>
-                    <p class="mb-2"><strong>Precio:</strong> ${{ exp.precio }} CLP / persona</p>
-                    <p class="mb-3">
-                        <strong>Cupos disponibles:</strong>
-                        {% if exp.cupos_disponibles > 0 %}
-                            <span class="badge bg-success">{{ exp.cupos_disponibles }} disponibles</span>
-                        {% else %}
-                            <span class="badge bg-danger">Agotado</span>
-                        {% endif %}
+                    <h5 class="card-title">{{ exp.nombre }}</h5> <!-- Nombre de la experiencia -->
+                    <p class="text-muted mb-1"><strong>Ubicación:</strong> {{ exp.ubicacion }}</p> <!-- Ubicación de la experiencia -->
+                    <p class="text-muted mb-1"><strong>Fecha:</strong> {{ exp.fecha }} ({{ exp.duracion }})</p> <!-- Fecha programada y duración -->
+                    <p class="mb-2"><strong>Precio:</strong> ${{ exp.precio }} CLP / persona</p> <!-- Precio por persona -->
+                    <p class="mb-3"> <!-- Bloque de disponibilidad de cupos -->
+                        <strong>Cupos disponibles:</strong> <!-- Etiqueta de cupos -->
+                        {% if exp.cupos_disponibles > 0 %} <!-- Si quedan cupos disponibles -->
+                            <span class="badge bg-success">{{ exp.cupos_disponibles }} disponibles</span> <!-- Badge verde con cantidad de cupos libres -->
+                        {% else %} <!-- Si no quedan cupos -->
+                            <span class="badge bg-danger">Agotado</span> <!-- Badge rojo indicando que está agotada -->
+                        {% endif %} <!-- Fin de validación de cupos -->
                     </p>
 
-                    {% if exp.clima %}
-                    <span class="badge bg-info text-dark mb-2">Próxima (próximos 14 días)</span>
-                        <div class="alert alert-info py-2 px-3 small mt-auto">
-                            <strong>Clima estimado ({{ exp.fecha }}):</strong><br>
-                            {{ exp.clima.condicion }} | Mín: {{ exp.clima.temp_min }}°C / Máx: {{ exp.clima.temp_max }}°C
+                    {% if exp.clima %} <!-- Si la vista adjuntó pronóstico (experiencia dentro de los próximos 14 días) -->
+                        <span class="badge bg-info text-dark mb-2">Próxima (próximos 14 días)</span> <!-- Etiqueta indicando que está en la ventana de 14 días -->
+                        <div class="alert alert-info py-2 px-3 small mt-auto"> <!-- Recuadro informativo con los datos del clima -->
+                            <strong>Clima estimado ({{ exp.fecha }}):</strong><br> <!-- Encabezado del pronóstico con la fecha -->
+                            {{ exp.clima.condicion }} | Mín: {{ exp.clima.temp_min }}°C / Máx: {{ exp.clima.temp_max }}°C <!-- Condición climática y temperaturas mínima/máxima -->
                         </div>
-                    {% endif %}
+                    {% endif %} <!-- Fin del bloque de clima -->
 
-                    <a href="{% url 'detalle' exp.pk %}" class="btn btn-outline-success mt-2">Ver detalle</a>
+                    <a href="{% url 'detalle' exp.pk %}" class="btn btn-outline-success mt-2">Ver detalle</a> <!-- Enlace hacia la vista de detalle de la experiencia -->
                 </div>
             </div>
         </div>
-    {% empty %}
-        <div class="col-12">
-            <div class="alert alert-warning">No se encontraron experiencias publicadas con esos filtros.</div>
+    {% empty %} <!-- Se ejecuta si el queryset de experiencias está vacío -->
+        <div class="col-12"> <!-- Ocupa todo el ancho de la fila -->
+            <div class="alert alert-warning">No se encontraron experiencias publicadas con esos filtros.</div> <!-- Mensaje cuando ningún resultado coincide con los filtros -->
         </div>
-    {% endfor %}
+    {% endfor %} 
 </div>
-{% endblock %}
+{% endblock %} 
